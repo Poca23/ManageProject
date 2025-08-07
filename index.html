@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManageProject</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 ManageProject</h1>
+            <button id="addTaskBtn" class="btn btn-primary">+ Nouvelle tâche</button>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number" id="totalTasks">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="inProgress">0</span>
+                <span class="stat-label">En cours</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completed">0</span>
+                <span class="stat-label">Terminées</span>
+            </div>
+        </div>
+
+        <div class="kanban-board">
+            <div class="column">
+                <h3>📝 À faire</h3>
+                <div class="tasks" id="todo"></div>
+            </div>
+            <div class="column">
+                <h3>⚡ En cours</h3>
+                <div class="tasks" id="progress"></div>
+            </div>
+            <div class="column">
+                <h3>✅ Terminé</h3>
+                <div class="tasks" id="done"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Formulaire -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Nouvelle tâche</h2>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <input type="text" id="taskName" placeholder="Nom de la tâche" required>
+                <textarea id="taskDesc" placeholder="Description"></textarea>
+                <input type="text" id="taskAssignee" placeholder="Assigné à" required>
+                <input type="text" id="taskManager" placeholder="Chef de projet" required>
+                <label for="taskDeadline">Date limite</label>
+                <input type="date" id="taskDeadline" required title="Sélectionnez la date limite" placeholder="Date limite">
+                <label for="taskPriority">Priorité</label>
+                <select id="taskPriority" title="Sélectionnez la priorité">
+                    <option value="low">🟢 Basse</option>
+                    <option value="medium">🟡 Moyenne</option>
+                    <option value="high">🔴 Haute</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Détails -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="app.closeDetailModal()">&times;</span>
+            <div id="taskDetails"></div>
+        </div>
+    </div>
+
+    <div id="notifications"></div>
+    <script src="script.js"></script>
+</body>
+</html>
